@@ -1,0 +1,73 @@
+# DigitalOcean App Platform spec for AgensFlow MCP.
+#
+# To use:
+#   1. Push this repo to GitHub.
+#   2. Edit `github.repo` and `github.branch` below.
+#   3. Edit `AGF_JWT_SECRET` SECRET value: doctl will prompt or set via dashboard.
+#   4. doctl apps create --spec .do/app.yaml
+#
+# Region/sizes chosen for "cheapest viable hosted demo":
+#   - Frankfurt (closest EU latency for Nicole)
+#   - basic-xxs   ($5/mo)  for the app
+#   - db-s-dev-database  ($15/mo)  for managed Postgres
+# Total: ~$20/mo.
+
+name: agensflow-mcp
+region: fra
+
+services:
+  - name: api
+    dockerfile_path: Dockerfile
+    source_dir: /
+    github:
+      # REPLACE these two lines before first deploy:
+      repo: your-org/agensflow-mcp
+      branch: main
+      deploy_on_push: true
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    http_port: 8000
+    routes:
+      - path: /
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 10
+      period_seconds: 10
+      timeout_seconds: 3
+      success_threshold: 1
+      failure_threshold: 3
+    envs:
+      - key: AGF_ENV
+        value: production
+        scope: RUN_TIME
+      - key: AGF_HOST
+        value: "0.0.0.0"
+        scope: RUN_TIME
+      - key: AGF_PORT
+        value: "8000"
+        scope: RUN_TIME
+      - key: AGF_LOG_LEVEL
+        value: info
+        scope: RUN_TIME
+      # DO injects this from the managed Postgres binding below.
+      - key: AGF_DATABASE_URL
+        value: ${db.DATABASE_URL}
+        scope: RUN_TIME
+      # Set this in the DO dashboard or via `doctl apps update` — Fernet
+      # for BYOK keys is derived from it. App refuses to boot if unset
+      # in production (see app.py).
+      - key: AGF_JWT_SECRET
+        value: ""
+        scope: RUN_TIME
+        type: SECRET
+      # Restrict to your dashboard origin once the landing page is live.
+      - key: AGF_CORS_ORIGINS
+        value: "*"
+        scope: RUN_TIME
+
+databases:
+  - name: db
+    engine: PG
+    version: "16"
+    production: false       # dev cluster, ~$15/mo
+    cluster_name: agensflow-mcp-db

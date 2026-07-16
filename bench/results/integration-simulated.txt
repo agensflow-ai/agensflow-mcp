@@ -1,0 +1,21 @@
+  base: https://seahorse-app-5j7lo.ondigitalocean.app
+  fresh anon key (user_id=5): agf_FtYvXZ3KUsWbtD…
+  policy snapshot (before): total_visits=0
+  sandbox: /var/folders/l3/zjbxbqld0fn8ncfwc0c6x0hc0000gn/T/agensflow-integration-5sgbxa_v
+  ✓ wrote /var/folders/l3/zjbxbqld0fn8ncfwc0c6x0hc0000gn/T/agensflow-integration-5sgbxa_v/.claude/hooks/agf-route.sh
+  ✓ wrote /var/folders/l3/zjbxbqld0fn8ncfwc0c6x0hc0000gn/T/agensflow-integration-5sgbxa_v/.claude/hooks/agf-record.sh
+
+[1] fire PreToolUse hook (session_id=sim-392331c9)
+    ✓ hookSpecificOutput.permissionDecision=allow
+    ✓ reason: AgensFlow: signature=triage/high → action=subagent=general-purpose (visits=0, me
+    ✓ decision file: signature={"c": 1, "e": "high", "g": 0, "p": 0, "r": "triage…
+    ✓ decision file: action=subagent=general-purpose
+
+[2] fire SubagentStop hook
+    ✓ record hook returned 0
+    ✓ decision file cleaned up
+
+[3] policy snapshot (after): total_visits=1  (delta=+1)
+    • triage      subagent=general-purpose          visits=  1  reward=+0.998
+
+  ✓ PASS — hook path is wired end-to-end

@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agensflow
+      POSTGRES_PASSWORD: agensflow
+      POSTGRES_DB: agensflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agensflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      AGF_DATABASE_URL: postgresql+psycopg://agensflow:agensflow@postgres:5432/agensflow
+      AGF_HOST: 0.0.0.0
+      AGF_PORT: "8000"
+      AGF_LOG_LEVEL: info
+      AGF_ENV: development
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

@@ -1,0 +1,388 @@
+{
+  "n_total": 2000,
+  "regimes": {
+    "briefing": {
+      "n_tasks": 405,
+      "optimal_pick_rate_overall": 0.8320987654320988,
+      "optimal_pick_rate_last20": 0.9,
+      "cumulative_regret_final": 23.800000000000022,
+      "true_optimal_action": "subagent=general-purpose"
+    },
+    "grooming": {
+      "n_tasks": 403,
+      "optimal_pick_rate_overall": 0.7741935483870968,
+      "optimal_pick_rate_last20": 0.85,
+      "cumulative_regret_final": 22.75,
+      "true_optimal_action": "subagent=general-purpose"
+    },
+    "hunting": {
+      "n_tasks": 389,
+      "optimal_pick_rate_overall": 0.7532133676092545,
+      "optimal_pick_rate_last20": 0.85,
+      "cumulative_regret_final": 24.0,
+      "true_optimal_action": "subagent=Explore"
+    },
+    "review": {
+      "n_tasks": 399,
+      "optimal_pick_rate_overall": 0.8345864661654135,
+      "optimal_pick_rate_last20": 0.85,
+      "cumulative_regret_final": 23.10000000000002,
+      "true_optimal_action": "subagent=general-purpose"
+    },
+    "triage": {
+      "n_tasks": 404,
+      "optimal_pick_rate_overall": 0.7475247524752475,
+      "optimal_pick_rate_last20": 0.8,
+      "cumulative_regret_final": 30.600000000000048,
+      "true_optimal_action": "subagent=Explore"
+    }
+  },
+  "policy_snapshot": {
+    "user_id": 3,
+    "signatures": [
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"high\", \"g\": 0, \"p\": 0, \"r\": \"briefing\", \"t\": 0}",
+        "regime": "briefing",
+        "total_visits": 130,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 106,
+            "reward_mean": 0.7931341267789883,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 24,
+            "reward_mean": 0.45672106561487025,
+            "failure_count": 18
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"low\", \"g\": 0, \"p\": 1, \"r\": \"review\", \"t\": 0}",
+        "regime": "review",
+        "total_visits": 122,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 101,
+            "reward_mean": 0.8050947555073614,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 21,
+            "reward_mean": 0.43066301792342765,
+            "failure_count": 15
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"high\", \"g\": 0, \"p\": 0, \"r\": \"hunting\", \"t\": 0}",
+        "regime": "hunting",
+        "total_visits": 131,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 31,
+            "reward_mean": 0.5913483299827336,
+            "failure_count": 7
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 100,
+            "reward_mean": 0.8416486876027296,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"low\", \"g\": 0, \"p\": 0, \"r\": \"grooming\", \"t\": 0}",
+        "regime": "grooming",
+        "total_visits": 133,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 102,
+            "reward_mean": 0.7487459898048685,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 31,
+            "reward_mean": 0.4819708863122827,
+            "failure_count": 18
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"high\", \"g\": 0, \"p\": 1, \"r\": \"review\", \"t\": 0}",
+        "regime": "review",
+        "total_visits": 148,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 124,
+            "reward_mean": 0.7981393403964842,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 24,
+            "reward_mean": 0.42615468641346094,
+            "failure_count": 17
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 1, \"e\": \"high\", \"g\": 0, \"p\": 0, \"r\": \"triage\", \"t\": 1}",
+        "regime": "triage",
+        "total_visits": 49,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 12,
+            "reward_mean": 0.5151124031303196,
+            "failure_count": 4
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 37,
+            "reward_mean": 0.8650276343459473,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"medium\", \"g\": 0, \"p\": 0, \"r\": \"briefing\", \"t\": 0}",
+        "regime": "briefing",
+        "total_visits": 143,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 119,
+            "reward_mean": 0.7941983483156358,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 24,
+            "reward_mean": 0.44082964775223843,
+            "failure_count": 19
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"medium\", \"g\": 0, \"p\": 1, \"r\": \"review\", \"t\": 0}",
+        "regime": "review",
+        "total_visits": 129,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 108,
+            "reward_mean": 0.7870619613784107,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 21,
+            "reward_mean": 0.40154990237262594,
+            "failure_count": 18
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"low\", \"g\": 0, \"p\": 0, \"r\": \"hunting\", \"t\": 0}",
+        "regime": "hunting",
+        "total_visits": 118,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 32,
+            "reward_mean": 0.6217665173135447,
+            "failure_count": 4
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 86,
+            "reward_mean": 0.8374570162019171,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 1, \"e\": \"low\", \"g\": 0, \"p\": 0, \"r\": \"triage\", \"t\": 0}",
+        "regime": "triage",
+        "total_visits": 97,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 24,
+            "reward_mean": 0.58323540203919,
+            "failure_count": 3
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 73,
+            "reward_mean": 0.8537651223837774,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 1, \"e\": \"medium\", \"g\": 0, \"p\": 0, \"r\": \"triage\", \"t\": 1}",
+        "regime": "triage",
+        "total_visits": 44,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 13,
+            "reward_mean": 0.5500154882615429,
+            "failure_count": 3
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 31,
+            "reward_mean": 0.8387912546070776,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"medium\", \"g\": 0, \"p\": 0, \"r\": \"hunting\", \"t\": 0}",
+        "regime": "hunting",
+        "total_visits": 140,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 33,
+            "reward_mean": 0.6006669605670508,
+            "failure_count": 7
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 107,
+            "reward_mean": 0.8493024384632029,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"high\", \"g\": 0, \"p\": 0, \"r\": \"grooming\", \"t\": 0}",
+        "regime": "grooming",
+        "total_visits": 122,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 97,
+            "reward_mean": 0.7582874710416013,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 25,
+            "reward_mean": 0.4485272384844016,
+            "failure_count": 18
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 1, \"e\": \"low\", \"g\": 0, \"p\": 0, \"r\": \"triage\", \"t\": 1}",
+        "regime": "triage",
+        "total_visits": 44,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 13,
+            "reward_mean": 0.5601156729694481,
+            "failure_count": 5
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 31,
+            "reward_mean": 0.8316349725988588,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"low\", \"g\": 0, \"p\": 0, \"r\": \"briefing\", \"t\": 0}",
+        "regime": "briefing",
+        "total_visits": 132,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 112,
+            "reward_mean": 0.8138922286743436,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 20,
+            "reward_mean": 0.41073855385322183,
+            "failure_count": 17
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 1, \"e\": \"medium\", \"g\": 0, \"p\": 0, \"r\": \"triage\", \"t\": 0}",
+        "regime": "triage",
+        "total_visits": 84,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 20,
+            "reward_mean": 0.5680591633133941,
+            "failure_count": 3
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 64,
+            "reward_mean": 0.8560639226974169,
+            "failure_count": 0
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 0, \"e\": \"medium\", \"g\": 0, \"p\": 0, \"r\": \"grooming\", \"t\": 0}",
+        "regime": "grooming",
+        "total_visits": 148,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 113,
+            "reward_mean": 0.7377692732631003,
+            "failure_count": 0
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 35,
+            "reward_mean": 0.49753187582833697,
+            "failure_count": 17
+          }
+        ]
+      },
+      {
+        "signature_str": "{\"c\": 1, \"e\": \"high\", \"g\": 0, \"p\": 0, \"r\": \"triage\", \"t\": 0}",
+        "regime": "triage",
+        "total_visits": 86,
+        "actions": [
+          {
+            "action_str": "subagent=general-purpose",
+            "visits": 20,
+            "reward_mean": 0.5355029694221927,
+            "failure_count": 6
+          },
+          {
+            "action_str": "subagent=Explore",
+            "visits": 66,
+            "reward_mean": 0.8431513274385295,
+            "failure_count": 0
+          }
+        ]
+      }
+    ],
+    "tier": "free"
+  }
+}
